@@ -928,7 +928,8 @@ if (getDolGlobalString('MAIN_HTML_TITLE') && preg_match('/thirdpartynameonly/', 
 }
 $help_url = '';
 
-llxHeader('', $title, $help_url);
+$arrayofjs = empty($conf->use_javascript_ajax) ? array() : array('/core/js/lib_bankaccount.js');	// Live check of the IBAN and BIC fields
+llxHeader('', $title, $help_url, '', 0, 0, $arrayofjs);
 
 $head = societe_prepare_head($object);
 
@@ -2124,7 +2125,7 @@ if ($socid && $action == 'edit' && $permissiontoaddupdatepaymentinformation) {
 			print $langs->trans($bankaccount->getBankFieldLabel($val));
 		}
 		print '</td>';
-		print '<td><input type="text" class="'.$class.'"'.($size > 0 ? ' size="'.$size.'"' : '').' name="'.$name.'"'.(in_array($name, array('iban', 'bic')) ? ' data-pastenospace="1"' : '').' value="'.dol_escape_htmltag($content).'"></td>';
+		print '<td><input type="text" class="'.$class.'"'.($size > 0 ? ' size="'.$size.'"' : '').' name="'.$name.'"'.(in_array($name, array('iban', 'bic')) ? ' data-pastenospace="1" data-bankfield="'.$name.'"' : '').' value="'.dol_escape_htmltag($content).'"></td>';
 		print '</tr>';
 	}
 
@@ -2362,7 +2363,7 @@ if ($socid && $action == 'create' && $permissiontoaddupdatepaymentinformation) {
 			print $langs->trans($companybankaccount->getBankFieldLabel($val));
 		}
 		print '</td>';
-		print '<td><input type="text" class="'.$class.'"'.($size > 0 ? ' size="'.$size.'"' : '').' name="'.$name.'"'.(in_array($name, array('iban', 'bic')) ? ' data-pastenospace="1"' : '').' id="'.$name.'" value="'.dol_escape_htmltag($content).'" spellcheck="false"></td>';
+		print '<td><input type="text" class="'.$class.'"'.($size > 0 ? ' size="'.$size.'"' : '').' name="'.$name.'"'.(in_array($name, array('iban', 'bic')) ? ' data-pastenospace="1" data-bankfield="'.$name.'"' : '').' id="'.$name.'" value="'.dol_escape_htmltag($content).'" spellcheck="false"></td>';
 		print '</tr>';
 	}
 

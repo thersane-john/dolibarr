@@ -322,7 +322,8 @@ $formcompany = new FormCompany($db);
 $person_name = !empty($object->firstname) ? $object->lastname.", ".$object->firstname : $object->lastname;
 $title = $person_name." - ".$langs->trans('BankAccounts');
 $help_url = '';
-llxHeader('', $title, $help_url, '', 0, 0, '', '', '', 'mod-user page-bank');
+$arrayofjs = empty($conf->use_javascript_ajax) ? array() : array('/core/js/lib_bankaccount.js');	// Live check of the IBAN and BIC fields
+llxHeader('', $title, $help_url, '', 0, 0, $arrayofjs, '', '', 'mod-user page-bank');
 
 $head = user_prepare_head($object);
 
@@ -1092,7 +1093,7 @@ if ($id && ($action == 'edit' || $action == 'create') && $permissiontoaddbankacc
 			print $langs->trans($bankaccount->getBankFieldLabel($val));
 		}
 		print '</td>';
-		print '<td><input size="'.$size.'" type="text" class="flat" name="'.$name.'"'.(in_array($name, array('iban', 'bic')) ? ' data-pastenospace="1"' : '').' value="'.$content.'"></td>';
+		print '<td><input size="'.$size.'" type="text" class="flat" name="'.$name.'"'.(in_array($name, array('iban', 'bic')) ? ' data-pastenospace="1" data-bankfield="'.$name.'"' : '').' value="'.$content.'"></td>';
 		print '</tr>';
 	}
 
